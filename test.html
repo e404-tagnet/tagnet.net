@@ -145,7 +145,7 @@
             <p style="font-size:.8rem;color:var(--subtext);margin-top:.4rem;line-height:1.5;">
                 If this page shows no data, the Prism-UI backend may not be running.
                 <br>
-                Visit <a href="https://127.0.0.1:8788" target="_blank" style="color:var(--sky);text-decoration:underline;">this link</a> once to accept the local certificate warning, then return here and click Refresh.
+                Visit <a href="https://prism.tagnet.net" target="_blank" style="color:var(--sky);text-decoration:underline;">this link</a> to open Prism-UI directly, then return here and click Refresh.
             </p>
         </div>
 
@@ -187,7 +187,7 @@
         </div>
 
         <div class="actions">
-            <a class="btn btn-primary" href="https://127.0.0.1:8788" target="_blank">Open Prism-UI -></a>
+            <a class="btn btn-primary" href="https://prism.tagnet.net" target="_blank">Open Prism-UI -></a>
             <button class="btn btn-ghost" onclick="refresh()">Refresh</button>
             <button class="btn btn-ghost" onclick="clearState()">Clear Session</button>
         </div>
@@ -254,7 +254,7 @@
     })();
 
     // ── Dashboard ──
-    const API = 'https://127.0.0.1:8788';
+    const API = 'https://prism.tagnet.net';
 
     async function initDashboard() {
         await checkConnection();
