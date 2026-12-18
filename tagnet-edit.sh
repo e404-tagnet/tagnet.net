@@ -4,9 +4,9 @@
 #  ══════════════════════════════════════════════════════════════════════════════
 set -uo pipefail
 
-source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/../../7-SCRIPTS/Launchers/runbook-lib.sh"
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/../../../7-SCRIPTS/Launchers/runbook-lib.sh"
 
-REPO_DIR="$HOME/Cloud/006-GIT-REPOS/tagnet.net"
+REPO_DIR="$HOME/Cloud/006-GIT/05-GUI/tagnet.net"
 
 tagnet_edit_banner() {
     rb_ascii_banner "$RB_SKY" \
