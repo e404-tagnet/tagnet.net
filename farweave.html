@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Farweave demo</title><style>/* Copyright (C) 2026 <COPYRIGHT HOLDER>
+<title>Farweave Test Run — tagnet.net</title><style>/* Copyright (C) 2026 <COPYRIGHT HOLDER>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  *
  * This file is part of Farweave (placeholder name).
@@ -33,11 +33,15 @@ body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 ui-monospace,S
 .fw-footer a{color:var(--link)}
 @media (prefers-reduced-motion:no-preference){.fw-page{transition:background .2s}}
 </style></head>
-<body><div id="app"></div>
-<p class="fw-footer">Placeholder name. Sample content only. Not affiliated with the BBC. Keys: 1-9 follow links, t toggles theme. <a href="https://github.com/YOUR-NAME/YOUR-REPO">Source</a></p>
+<body><div class="fw-header">
+  <a href="index.html">&lt;- Back to tagnet.net</a>
+  <span>Farweave · first test run</span>
+</div>
+<div id="app"></div>
+<p class="fw-footer">Farweave · first test run on tagnet.net. Sample content only. Keys: 1-9 follow links, t toggles theme. <a href="https://github.com/e404-tagnet/farweave">Source</a></p>
 <script>
 (function(){
-const PAGES={"index": {"farweave": "0.1", "route": "index", "title": "HOME", "updated": "2026-12-16T12:00Z", "grid": {"cols": 64}, "blocks": [{"type": "heading", "text": "Welcome"}, {"type": "field", "key": "name", "value": "Farweave (placeholder name)"}, {"type": "field", "key": "about", "value": "A new text-grid page format with its own look. Press a number key to follow a link, or t to toggle light and dark."}, {"type": "note", "text": "All content here is sample data written for testing."}, {"type": "links", "items": [{"label": "world", "to": "news/world"}, {"label": "about", "to": "about"}]}]}, "about": {"farweave": "0.1", "route": "about", "title": "ABOUT", "updated": "2026-12-16T12:00Z", "blocks": [{"type": "heading", "text": "About"}, {"type": "field", "key": "status", "value": "Hobby project, not affiliated with the BBC."}, {"type": "field", "key": "licence", "value": "To be decided (AGPL-3.0-or-later or GPL-3.0-or-later)."}, {"type": "links", "items": [{"label": "home", "to": "index"}]}]}, "news/world": {"farweave": "0.1", "route": "news/world", "title": "WORLD", "updated": "2026-12-16T12:00Z", "grid": {"cols": 64}, "blocks": [{"type": "heading", "text": "World sample"}, {"type": "field", "key": "h1", "value": "Sample headline one, long enough to wrap across more than one line of the grid", "source": "Sample source A"}, {"type": "field", "key": "h2", "value": "Sample headline two", "source": "Sample source B"}, {"type": "text", "text": "This block shows how longer body text is laid out as a comment so it reads as part of the page personality."}, {"type": "note", "text": "Tags like <script> are escaped and shown as plain text."}, {"type": "links", "items": [{"label": "home", "to": "index"}, {"label": "about", "to": "about"}]}]}};
+const PAGES={"index": {"farweave": "0.1", "route": "index", "title": "HOME", "updated": "2026-12-16T12:00Z", "grid": {"cols": 64}, "blocks": [{"type": "heading", "text": "Welcome"}, {"type": "field", "key": "name", "value": "Farweave"}, {"type": "field", "key": "about", "value": "A new text-grid page format with its own look. Press a number key to follow a link, or t to toggle light and dark."}, {"type": "note", "text": "All content here is sample data written for testing."}, {"type": "links", "items": [{"label": "world", "to": "news/world"}, {"label": "about", "to": "about"}]}]}, "about": {"farweave": "0.1", "route": "about", "title": "ABOUT", "updated": "2026-12-16T12:00Z", "blocks": [{"type": "heading", "text": "About"}, {"type": "field", "key": "status", "value": "Hobby project, not affiliated with the BBC."}, {"type": "field", "key": "licence", "value": "To be decided (AGPL-3.0-or-later or GPL-3.0-or-later)."}, {"type": "links", "items": [{"label": "home", "to": "index"}]}]}, "news/world": {"farweave": "0.1", "route": "news/world", "title": "WORLD", "updated": "2026-12-16T12:00Z", "grid": {"cols": 64}, "blocks": [{"type": "heading", "text": "World sample"}, {"type": "field", "key": "h1", "value": "Sample headline one, long enough to wrap across more than one line of the grid", "source": "Sample source A"}, {"type": "field", "key": "h2", "value": "Sample headline two", "source": "Sample source B"}, {"type": "text", "text": "This block shows how longer body text is laid out as a comment so it reads as part of the page personality."}, {"type": "note", "text": "Tags like <script> are escaped and shown as plain text."}, {"type": "links", "items": [{"label": "home", "to": "index"}, {"label": "about", "to": "about"}]}]}};
 /* Copyright (C) 2026 <COPYRIGHT HOLDER>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  *
@@ -209,9 +213,9 @@ function toggleTheme() {
 }
 
 function initTheme() {
-  let t = null;
-  try { t = localStorage.getItem("fw-theme"); } catch (_) {}
-  document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+  let t = "dark";
+  try { t = localStorage.getItem("fw-theme") || t; } catch (_) {}
+  document.documentElement.dataset.theme = t;
 }
 
 initTheme();
