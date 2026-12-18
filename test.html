@@ -6,12 +6,8 @@
     <title>Prism-UI — tagnet.net</title>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --base: #1e1e2e; --mantle: #181825; --crust: #11111b;
-            --text: #cdd6f4; --subtext: #a6adc8; --overlay: #6c7086;
-            --sky: #89dceb; --teal: #94e2d5; --green: #a6e3a1; --red: #f38ba8;
-            --yellow: #f9e2af; --peach: #fab387; --lavender: #b4befe;
-        }
+        @import url("catppuccin-mocha.css");
+        
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Inter', sans-serif; background: var(--crust); color: var(--text);
@@ -35,6 +31,16 @@
         .gate-card {
             background: var(--mantle); border: 1px solid var(--overlay); border-radius: .75rem;
             padding: 2rem; width: 340px; text-align: center;
+        }
+        .ascii-logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.55rem;
+            line-height: 1.2;
+            color: var(--sky);
+            margin-bottom: 0.75rem;
+            text-align: center;
+            white-space: pre;
+            overflow-x: auto;
         }
         .gate-card h2 { font-size: 1.1rem; color: var(--teal); margin-bottom: .25rem; }
         .gate-card p { font-size: .8rem; color: var(--subtext); margin-bottom: 1.25rem; }
@@ -110,6 +116,9 @@
     <!-- Password Gate -->
     <div id="gate" class="gate-overlay">
         <div class="gate-card">
+            <pre class="ascii-logo" id="test-ascii-logo">
+  [ascii logo placeholder]
+            </pre>
             <h2>Prism-UI</h2>
             <p>Login required to enter.</p>
             <input type="text" id="gate-user" placeholder="Username" autocomplete="off">
@@ -190,6 +199,16 @@
     </div>
 
 <script>
+    // Load optional ASCII logo
+(async () => {
+    try {
+        const r = await fetch('ascii-logo.txt');
+        if (r.ok) {
+            document.getElementById('test-ascii-logo').textContent = await r.text();
+        }
+    } catch (_) {}
+})();
+
     // ── Username + Password Gate ──
     // SHA-256('guest26tag:192net55net404!')
     // SHA-256('e404tag:192net55net404!')
