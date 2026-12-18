@@ -137,7 +137,7 @@
             <p style="font-size:.8rem;color:var(--subtext);margin-top:.4rem;line-height:1.5;">
                 Prism-UI uses a self-signed certificate for local HTTPS.
                 <br>
-                If this page shows no data, visit <a href="https://127.0.0.1:8788" target="_blank" style="color:var(--sky);text-decoration:underline;">this link</a> once and accept the certificate warning.
+                If this page shows no data, visit <a href="http://127.0.0.1:8788" target="_blank" style="color:var(--sky);text-decoration:underline;">this link</a> once and accept the certificate warning.
                 <br>Then return here and click Refresh.
             </p>
         </div>
@@ -180,7 +180,7 @@
         </div>
 
         <div class="actions">
-            <a class="btn btn-primary" href="https://127.0.0.1:8788" target="_blank">Open Prism-UI -></a>
+            <a class="btn btn-primary" href="http://127.0.0.1:8788" target="_blank">Open Prism-UI -></a>
             <button class="btn btn-ghost" onclick="refresh()">Refresh</button>
             <button class="btn btn-ghost" onclick="clearState()">Clear Session</button>
         </div>
@@ -237,7 +237,7 @@
     })();
 
     // ── Dashboard ──
-    const API = 'https://127.0.0.1:8788';
+    const API = 'http://127.0.0.1:8788';
 
     async function initDashboard() {
         await checkConnection();
