@@ -44,15 +44,23 @@ tagnet is the public umbrella for e404-tagnet's experiments in local-first AI, a
 | [radix-n-system](https://github.com/e404-tagnet/radix-n-system) | Radix-n numerical system experiments. |
 | [fragment-anchoring](https://github.com/e404-tagnet/fragment-anchoring) | Research testbed for navigating generative text spaces with known fragments. |
 
+### Creative Formats
+
+| Repo | What it is |
+|---|---|
+| [farweave](https://github.com/e404-tagnet/farweave) | A text-grid page format rendered in the browser. |
+
 ### This repo
 
 | Repo | What it is |
 |---|---|
-| [tagnet.net](https://github.com/e404-tagnet/tagnet.net) | Source for tagnet.net landing page and shared README templates. |
+| [tagnet.net](https://github.com/e404-tagnet/tagnet.net) | Source for tagnet.net landing page, Prism-UI status page, Farweave test page and shared README templates. |
 
 ## What's in this repo
 
 - `index.html` — the public landing page
+- `test.html` — Prism-UI status / diagnostics page
+- `farweave.html` — first test run of the Farweave text-grid format
 - `readme-templates/` — shared Catppuccin Mocha README header/footer generator used across the organisation
 - `POSITIONING.md` — tagline, principles, stack
 - `logo-*.txt` — ASCII logo variants

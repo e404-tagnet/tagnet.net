@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Farweave Test Run — tagnet.net</title><style>/* Copyright (C) 2026 <COPYRIGHT HOLDER>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ *
+ * This file is part of Farweave.
+ *
+ * Farweave is free software: you can redistribute it and/or modify it under the
+ * terms of the GNU Affero General Public License as published by the Free Software
+ * Foundation, either version 3 of the License, or (at your option) any later version.
+ *
+ * Farweave is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License along with
+ * Farweave. If not, see <https://www.gnu.org/licenses/>.
+ */
+
+:root{--bg:#1e1e1e;--fg:#d4d4d4;--kw:#569cd6;--ty:#4ec9b0;--st:#ce9178;--cm:#6a9955;--nm:#b5cea8;--fn:#dcdcaa;--pn:#c586c0;--line:#333}
+:root[data-theme=light]{--bg:#fafafa;--fg:#24292e;--kw:#0000ff;--ty:#267f99;--st:#a31515;--cm:#008000;--nm:#098658;--fn:#795e26;--pn:#af00db;--line:#ddd}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace}
+.fw-page{display:block;box-sizing:content-box;width:calc(var(--fw-cols) * 1ch);max-width:calc(100vw - 32px);margin:16px auto;padding:12px;border:1px solid var(--line);overflow-x:auto}
+.fw-row{white-space:pre;min-height:1.45em}
+.fw-kw{color:var(--kw)}.fw-ty{color:var(--ty)}.fw-st{color:var(--st)}.fw-cm{color:var(--cm)}
+.fw-nm{color:var(--nm)}.fw-fn{color:var(--fn)}.fw-pn{color:var(--pn)}
+.fw-link{text-decoration:underline;text-underline-offset:3px}.fw-link:focus-visible{outline:2px solid var(--kw)}
+.fw-footer{max-width:calc(100vw - 32px);margin:8px auto;text-align:center;color:var(--cm);font-size:13px}
+@media (prefers-reduced-motion:no-preference){.fw-page{transition:background .2s}}
+</style></head>
+<body><div style="background:#11111b;border-bottom:1px solid #333;font-family:'Inter',sans-serif;padding:.6rem 1rem;display:flex;align-items:center;justify-content:space-between;max-width:calc(100vw - 32px);margin:0 auto;">
+  <a href="index.html" style="color:#89dceb;text-decoration:none;font-size:.85rem;font-weight:600;">&lt;- Back to tagnet.net</a>
+  <span style="color:#6c7086;font-size:.8rem;">Farweave · first test run</span>
+</div><div id="app"></div>
+<p class="fw-footer">Farweave · first test run on tagnet.net. Sample content only. Keys: 1-9 follow links, t toggles theme. <a href="https://github.com/e404-tagnet/farweave">Source</a></p>
+<script>
+(function(){
+const PAGES={"index": {"farweave": "0.1", "route": "index", "title": "HOME", "updated": "2026-12-16T12:00Z", "grid": {"cols": 64}, "blocks": [{"type": "heading", "text": "Welcome"}, {"type": "field", "key": "name", "value": "Farweave"}, {"type": "field", "key": "about", "value": "A new text-grid page format with its own look. Press a number key to follow a link, or t to toggle light and dark."}, {"type": "note", "text": "All content here is sample data written for testing."}, {"type": "links", "items": [{"label": "world", "to": "news/world"}, {"label": "about", "to": "about"}]}]}, "about": {"farweave": "0.1", "route": "about", "title": "ABOUT", "updated": "2026-12-16T12:00Z", "blocks": [{"type": "heading", "text": "About"}, {"type": "field", "key": "status", "value": "Hobby project, not affiliated with the BBC."}, {"type": "field", "key": "licence", "value": "To be decided (AGPL-3.0-or-later or GPL-3.0-or-later)."}, {"type": "links", "items": [{"label": "home", "to": "index"}]}]}, "news/world": {"farweave": "0.1", "route": "news/world", "title": "WORLD", "updated": "2026-12-16T12:00Z", "grid": {"cols": 64}, "blocks": [{"type": "heading", "text": "World sample"}, {"type": "field", "key": "h1", "value": "Sample headline one, long enough to wrap across more than one line of the grid", "source": "Sample source A"}, {"type": "field", "key": "h2", "value": "Sample headline two", "source": "Sample source B"}, {"type": "text", "text": "This block shows how longer body text is laid out as a comment so it reads as part of the page personality."}, {"type": "note", "text": "Tags like <script> are escaped and shown as plain text."}, {"type": "links", "items": [{"label": "home", "to": "index"}, {"label": "about", "to": "about"}]}]}};
+/* Copyright (C) 2026 <COPYRIGHT HOLDER>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ *
+ * This file is part of Farweave.
+ *
+ * Farweave is free software: you can redistribute it and/or modify it under the
+ * terms of the GNU Affero General Public License as published by the Free Software
+ * Foundation, either version 3 of the License, or (at your option) any later version.
+ *
+ * Farweave is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License along with
+ * Farweave. If not, see <https://www.gnu.org/licenses/>.
+ */
+
+// Farweave layout engine (placeholder name). Pure functions, zero dependencies.
+// Turns a page object into lines of [cssClass, text, href?] segments.
+
+const SCHEMA_VERSION = "0.1";
+
+function wrap(text, width) {
+  const out = [];
+  let cur = "";
+  for (const word of String(text).split(/\s+/).filter(Boolean)) {
+    if (word.length > width) {
+      if (cur) { out.push(cur); cur = ""; }
+      for (let i = 0; i < word.length; i += width) out.push(word.slice(i, i + width));
+      continue;
+    }
+    if (!cur) cur = word;
+    else if (cur.length + 1 + word.length <= width) cur += " " + word;
+    else { out.push(cur); cur = word; }
+  }
+  if (cur) out.push(cur);
+  return out.length ? out : [""];
+}
+
+function layout(page, opts = {}) {
+  const cols = opts.cols || (page.grid && page.grid.cols) || 64;
+  const lines = [];
+  const links = [];
+  const L = (...segs) => lines.push(segs);
+  let open = false;
+  const close = () => { if (open) { L(["pn", "}"]); open = false; } };
+
+  L(["cm", "/// " + page.route]);
+  if (page.updated) L(["cm", "/// updated " + page.updated]);
+  L();
+
+  for (const b of page.blocks) {
+    if (b.type === "heading") {
+      close();
+      if (lines.length > 3) L();
+      L(["kw", "public class "], ["ty", b.text.toUpperCase().replace(/[^A-Z0-9_]+/g, "_")]);
+      L(["pn", "{"]);
+      open = true;
+    } else if (b.type === "field") {
+      const pre = "    string " + b.key + " = \"";
+      const parts = wrap(b.value, Math.max(8, cols - pre.length - 2));
+      parts.forEach((p, i) => {
+        const last = i === parts.length - 1;
+        if (i === 0) L(["kw", "    string "], ["fn", b.key], ["pn", " = "], ["st", "\"" + p + (last ? "\"" : "")], ["pn", last ? ";" : ""]);
+        else L(["st", " ".repeat(pre.length - 1) + p + (last ? "\"" : "")], ["pn", last ? ";" : ""]);
+      });
+      if (b.source) L(["cm", "    // source: " + b.source]);
+    } else if (b.type === "text") {
+      const parts = wrap(b.text, cols - 8);
+      parts.forEach((p, i) => L(["cm", (i === 0 ? "    /* " : "       ") + p + (i === parts.length - 1 ? " */" : "")]));
+    } else if (b.type === "note") {
+      wrap(b.text, cols - 7).forEach(p => L(["cm", "    // " + p]));
+    } else if (b.type === "links") {
+      close();
+      L();
+      for (const it of b.items) {
+        links.push({ key: String(links.length + 1), label: it.label, to: it.to });
+        L(["nm", "[" + links.length + "] "], ["fn", it.label, "#/" + it.to]);
+      }
+    }
+  }
+  close();
+  return { lines, links, cols };
+}
+/* Copyright (C) 2026 <COPYRIGHT HOLDER>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ *
+ * This file is part of Farweave.
+ *
+ * Farweave is free software: you can redistribute it and/or modify it under the
+ * terms of the GNU Affero General Public License as published by the Free Software
+ * Foundation, either version 3 of the License, or (at your option) any later version.
+ *
+ * Farweave is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License along with
+ * Farweave. If not, see <https://www.gnu.org/licenses/>.
+ */
+
+// Converts laid-out lines into accessible HTML. Real text stays in the DOM.
+
+const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+const esc = s => String(s).replace(/[&<>"']/g, c => ESC[c]);
+
+function toHTML(result, label = "Farweave page") {
+  const rows = result.lines.map(segs => {
+    if (!segs.length) return '<div class="fw-row">&nbsp;</div>';
+    const inner = segs.map(([cls, text, href]) => {
+      const t = esc(text).replace(/ /g, "&nbsp;");
+      if (href) {
+        const key = (result.links.find(l => "#/" + l.to === href) || {}).key || "";
+        return '<a class="fw-' + cls + ' fw-link" href="' + esc(href) + '" data-key="' + esc(key) + '">' + t + "</a>";
+      }
+      return '<span class="fw-' + cls + '">' + t + "</span>";
+    }).join("");
+    return '<div class="fw-row">' + inner + "</div>";
+  });
+  return '<main class="fw-page" style="--fw-cols:' + result.cols + '" aria-label="' + esc(label) + '">' + rows.join("") + "</main>";
+}
+/* Copyright (C) 2026 <COPYRIGHT HOLDER>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ *
+ * This file is part of Farweave.
+ *
+ * Farweave is free software: you can redistribute it and/or modify it under the
+ * terms of the GNU Affero General Public License as published by the Free Software
+ * Foundation, either version 3 of the License, or (at your option) any later version.
+ *
+ * Farweave is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License along with
+ * Farweave. If not, see <https://www.gnu.org/licenses/>.
+ */
+
+// Browser glue: hash routing, number-key navigation, theme toggle.
+
+function mount(el, loadPage, opts = {}) {
+  let current = { links: [] };
+  async function show() {
+    const route = (location.hash.replace(/^#\//, "") || "index");
+    try {
+      const page = await loadPage(route);
+      current = layout(page, opts);
+      el.innerHTML = toHTML(current, page.title || page.route);
+      document.title = (page.title || page.route) + " | " + (opts.siteName || "Farweave");
+    } catch (e) {
+      el.innerHTML = '<main class="fw-page"><div class="fw-row"><span class="fw-st">// 404: no page at ' + route.replace(/[<>&]/g, "") + "</span></div></main>";
+      current = { links: [] };
+    }
+  }
+  window.addEventListener("hashchange", show);
+  window.addEventListener("keydown", ev => {
+    if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    const hit = current.links.find(l => l.key === ev.key);
+    if (hit) location.hash = "#/" + hit.to;
+    if (ev.key === "t") toggleTheme();
+  });
+  show();
+}
+
+function toggleTheme() {
+  const d = document.documentElement;
+  d.dataset.theme = d.dataset.theme === "light" ? "dark" : "light";
+  try { localStorage.setItem("fw-theme", d.dataset.theme); } catch (_) {}
+}
+
+function initTheme() {
+  let t = null;
+  try { t = localStorage.getItem("fw-theme"); } catch (_) {}
+  document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+}
+
+initTheme();
+mount(document.getElementById("app"), async r => { if(!PAGES[r]) throw new Error("404"); return PAGES[r]; }, {siteName:"tagnet Farweave"});
+})();
+</script></body></html>
