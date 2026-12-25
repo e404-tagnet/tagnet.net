@@ -209,11 +209,11 @@
 })();
 
     // ── Username + Password Gate ──
-    // SHA-256('guest26tag:192net55net404!')
-    // SHA-256('e404tag:192net55net404!')
+    // Client-side gate: SHA-256('<user>:<pass>'), one hash per account.
+    // Plaintext is NOT recorded here — see the password manager.
     const VALID_HASHES = [
-        '0cf1e5e8d18a39d20d6dde3af3b22e8807a275f608276e17d04911b18924c8e0',
-        'fcca20521fb38ec6626b61e1edf2cf5bf11f2134a9e130b7786f5567b818ea58'
+        '0e822e5d60a48ebebd2862182e88b5fb8b06f329a2227cca37f45d08380ee906',
+        'df393809fb711bc0465d49714a2f0cebf5af06ea15c4c96bb2da53027cba41ff'
     ];
 
     async function sha256(str) {
